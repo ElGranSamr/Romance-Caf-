@@ -1,0 +1,1218 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRM Cafe Integral | Operaciones</title>
+  <link rel="stylesheet" href="crm-cafe.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <h1 id="brandTitle">CRM Cafe Integral</h1>
+        <p id="brandSubtitle">Produccion y comercializacion basada en datos.</p>
+      </div>
+      <button class="mini-btn sidebar-toggle" id="sidebarCompactToggle" type="button" aria-pressed="false">Vista compacta</button>
+      <label class="nav-search">
+        <span id="navFilterLabel">Filtrar pestanas</span>
+        <input id="navFilter" type="search" placeholder="Ej: clientes, churn, leads" />
+        <small id="navFilterHint" class="nav-hint">Filtra por modulo o palabra clave.</small>
+      </label>
+      <nav id="navMenu">
+        <section class="nav-group" data-nav-group="control">
+          <button class="nav-group-title" type="button" data-nav-group-toggle="control" aria-expanded="true">
+            <span id="navGroupControlLabel">Control General</span>
+            <span class="nav-group-caret">+</span>
+          </button>
+          <div class="nav-group-body">
+            <button class="nav-btn active" data-section="dashboard" data-search="dashboard kpi ventas resumen control general">
+              <span class="nav-label" id="navLabelDashboard">Dashboard</span><span class="nav-count" id="tabCountDashboard">0</span>
+            </button>
+            <button class="nav-btn" data-section="automatizacion" data-search="automatizacion whatsapp campanas api control general">
+              <span class="nav-label" id="navLabelAutomatizacion">Automatizacion</span><span class="nav-count" id="tabCountAutomatizacion">0</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="nav-group" data-nav-group="comercial">
+          <button class="nav-group-title" type="button" data-nav-group-toggle="comercial" aria-expanded="true">
+            <span id="navGroupComercialLabel">Comercial</span>
+            <span class="nav-group-caret">+</span>
+          </button>
+          <div class="nav-group-body">
+            <button class="nav-btn" data-section="clientes" data-search="clientes segmentacion clv comercial">
+              <span class="nav-label" id="navLabelClientes">Clientes</span><span class="nav-count" id="tabCountClientes">0</span>
+            </button>
+            <button class="nav-btn" data-section="prospectos" data-search="prospectos leads embudo comercial">
+              <span class="nav-label" id="navLabelProspectos">Prospectos</span><span class="nav-count" id="tabCountProspectos">0</span>
+            </button>
+            <button class="nav-btn" data-section="oportunidades" data-search="oportunidades perdidas no concretadas comercial">
+              <span class="nav-label" id="navLabelOportunidades">No concretadas</span><span class="nav-count" id="tabCountOportunidades">0</span>
+            </button>
+            <button class="nav-btn" data-section="churn" data-search="churn perdida clientes riesgo comercial">
+              <span class="nav-label" id="navLabelChurn">Perdida de clientes</span><span class="nav-count" id="tabCountChurn">0</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="nav-group" data-nav-group="operacion">
+          <button class="nav-group-title" type="button" data-nav-group-toggle="operacion" aria-expanded="true">
+            <span id="navGroupOperacionLabel">Operacion y Catalogo</span>
+            <span class="nav-group-caret">+</span>
+          </button>
+          <div class="nav-group-body">
+            <button class="nav-btn" data-section="inventario" data-search="inventario kardex lotes stock operacion catalogo">
+              <span class="nav-label" id="navLabelInventario">Inventarios</span><span class="nav-count" id="tabCountInventario">0</span>
+            </button>
+            <button class="nav-btn" data-section="productos" data-search="productos precios margen catalogo operacion">
+              <span class="nav-label" id="navLabelProductos">Productos y Precios</span><span class="nav-count" id="tabCountProductos">0</span>
+            </button>
+            <button class="nav-btn" data-section="proveedores" data-search="proveedores compras calidad costo operacion">
+              <span class="nav-label" id="navLabelProveedores">Proveedores</span><span class="nav-count" id="tabCountProveedores">0</span>
+            </button>
+            <button class="nav-btn" data-section="satisfaccion" data-search="satisfaccion nps quejas postventa operacion">
+              <span class="nav-label" id="navLabelSatisfaccion">Satisfaccion</span><span class="nav-count" id="tabCountSatisfaccion">0</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="nav-group" data-nav-group="soporte">
+          <button class="nav-group-title" type="button" data-nav-group-toggle="soporte" aria-expanded="true">
+            <span id="navGroupSoporteLabel">Soporte y Guia</span>
+            <span class="nav-group-caret">+</span>
+          </button>
+          <div class="nav-group-body">
+            <button class="nav-btn" data-section="entregables" data-search="arquitectura manuales entregables soporte guia">
+              <span class="nav-label" id="navLabelEntregables">Arquitectura y manuales</span><span class="nav-count" id="tabCountEntregables">-</span>
+            </button>
+          </div>
+        </section>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="pill" id="backupStatus">Backup: pendiente</span>
+        <span class="pill" id="waBusinessLabel">WA negocio: +57 314 2836314</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-head">
+          <p id="sectionCategory" class="section-category">Control General</p>
+          <h2 id="sectionTitle">Dashboard</h2>
+          <p id="sectionSubtitle">KPIs ejecutivos y decisiones operativas.</p>
+        </div>
+        <div class="top-actions">
+          <div class="top-pills">
+            <span class="pill" id="roleBadge">Rol: -</span>
+            <span class="pill" id="runtimeBadge">Modo: verificando API...</span>
+          </div>
+          <div class="top-buttons">
+            <button class="btn" id="commandBtn" type="button">Comandos</button>
+            <button class="btn" id="apiHealthCheckBtn" type="button">Probar API</button>
+            <button class="btn" id="syncNowBtn" type="button">Sincronizar ahora</button>
+            <button class="btn" id="backupBtn">Backup manual</button>
+            <button class="btn" id="waCenterBtn">Centro WhatsApp</button>
+            <button class="btn" id="exportCsvBtn">Exportar CSV</button>
+            <button class="btn" id="exportPdfBtn">Exportar PDF</button>
+            <button class="btn danger" id="logoutBtn">Cerrar sesion</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="module active" id="dashboard">
+        <div id="dashboardSubtabs" class="module-subtabs" role="tablist" aria-label="Vistas de dashboard">
+          <button class="mini-btn active" type="button" data-md-pane-btn="resumen" data-md-pane-help="Vista ejecutiva del dia: KPIs, prioridades y acciones inmediatas para decidir rapido.">Resumen ejecutivo</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="analitica" data-md-pane-help="Analiza tendencia, rentabilidad y riesgo para planear la semana con datos claros.">Analitica</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="operacion" data-md-pane-help="Acciones directas de operacion: registra ventas y ejecuta tareas sin distraerte con reportes.">Operacion</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="sistema" data-md-pane-help="Estado tecnico y calidad del sistema: API, sincronizacion, eventos y consistencia de datos.">Sistema</button>
+        </div>
+        <p id="dashboardGuide" class="module-guide">Vista ejecutiva del dia: KPIs, prioridades y acciones inmediatas para decidir rapido.</p>
+
+        <div class="kpi-grid" data-md-pane="resumen">
+          <article class="kpi"><small>Ventas mensuales</small><strong id="kpiSales">$0</strong></article>
+          <article class="kpi"><small>Rentabilidad</small><strong id="kpiProfit">0%</strong></article>
+          <article class="kpi"><small>Nivel inventario</small><strong id="kpiStock">0 kg</strong></article>
+          <article class="kpi"><small>Bajo inventario</small><strong id="kpiLow">0</strong></article>
+          <article class="kpi"><small>Nuevos vs perdidos</small><strong id="kpiFlow">0 / 0</strong></article>
+          <article class="kpi"><small>Conversion</small><strong id="kpiConversion">0%</strong></article>
+          <article class="kpi"><small>Churn</small><strong id="kpiChurn">0%</strong></article>
+          <article class="kpi"><small>Satisfaccion</small><strong id="kpiSat">0/10</strong></article>
+          <article class="kpi"><small>Calidad de datos</small><strong id="kpiDataHealth">A (100)</strong></article>
+        </div>
+
+        <div class="grid two wa-advanced" data-md-pane="resumen">
+          <article class="panel">
+            <h3>Productos mas vendidos</h3>
+            <div class="bars" id="topProductsBars"></div>
+          </article>
+          <article class="panel">
+            <h3>Desempeno por vendedor</h3>
+            <div class="bars" id="vendorBars"></div>
+          </article>
+        </div>
+
+        <div class="grid two" data-md-pane="analitica">
+          <article class="panel">
+            <h3>Rentabilidad por linea</h3>
+            <div class="bars" id="profitBars"></div>
+          </article>
+          <article class="panel">
+            <h3>Prediccion y reposicion</h3>
+            <ul id="forecastList" class="list"></ul>
+            <div class="table-wrap compact-table">
+              <table class="mini-table">
+                <thead><tr><th>Linea</th><th>Stock</th><th>Minimo</th><th>Cobertura</th><th>Estado</th></tr></thead>
+                <tbody id="forecastBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid two" data-md-pane="analitica">
+          <article class="panel">
+            <h3>Tendencia comercial (6 meses)</h3>
+            <div class="bars" id="salesTrendBars"></div>
+          </article>
+          <article class="panel">
+            <h3>Matriz de riesgo operativo</h3>
+            <div class="table-wrap compact-table">
+              <table class="mini-table">
+                <thead><tr><th>Frente</th><th>Nivel</th><th>Indicador</th><th>Estado</th></tr></thead>
+                <tbody id="riskMatrixBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid two" data-md-pane="sistema">
+          <article class="panel">
+            <h3>Centro API y sincronizacion</h3>
+            <ul id="apiStatusList" class="list"></ul>
+          </article>
+          <article class="panel">
+            <h3>Eventos API</h3>
+            <div class="table-wrap compact-table">
+              <table class="mini-table">
+                <thead><tr><th>Hora</th><th>Nivel</th><th>Evento</th><th>Detalle</th></tr></thead>
+                <tbody id="apiEventsBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid two" data-md-pane="sistema">
+          <article class="panel">
+            <h3>Administradores del sistema</h3>
+            <p class="hint-inline full">Crea otros accesos administrador para tu equipo. Todos tendrán control total del CRM/API.</p>
+            <form id="adminUserForm" class="form-grid">
+              <label>Nombre<input id="adminUserName" type="text" minlength="2" maxlength="120" required /></label>
+              <label>Email<input id="adminUserEmail" type="email" autocomplete="email" required /></label>
+              <label>Password<input id="adminUserPassword" type="password" minlength="8" maxlength="120" required /></label>
+              <button class="btn brand" id="adminUserCreateBtn" type="submit">Crear administrador</button>
+            </form>
+            <div class="table-wrap compact-table">
+              <table class="mini-table">
+                <thead><tr><th>Nombre</th><th>Email</th><th>Rol</th><th>Estado</th><th>Creado</th></tr></thead>
+                <tbody id="adminUsersBody"></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>Reinicio operativo</h3>
+            <p class="hint-inline full">Borra datos comerciales (clientes, ventas, inventario, leads, WhatsApp, tareas) y deja el CRM en limpio para operar desde cero.</p>
+            <button class="btn danger" id="resetSystemBtn" type="button">Reiniciar sistema (sin datos)</button>
+            <p id="resetSystemStatus" class="hint-inline full">Estado: listo para operar.</p>
+          </article>
+        </div>
+
+        <div class="grid two" data-md-pane="resumen">
+          <article class="panel">
+            <h3>Prioridades del dia</h3>
+            <ul id="priorityList" class="list"></ul>
+          </article>
+          <article class="panel">
+            <h3>Bitacora operativa</h3>
+            <ul id="auditList" class="list"></ul>
+          </article>
+        </div>
+
+        <article class="panel" data-md-pane="sistema">
+          <h3>Calidad y consistencia de datos</h3>
+          <ul id="qualityList" class="list"></ul>
+          <div class="table-wrap compact-table">
+            <table class="mini-table">
+              <thead><tr><th>Nivel</th><th>Hallazgo</th><th>Detalle</th></tr></thead>
+              <tbody id="qualityBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel" data-md-pane="resumen">
+          <h3>Next Best Actions</h3>
+          <ul id="nextActionsList" class="list"></ul>
+          <div class="table-wrap compact-table">
+            <table class="mini-table">
+              <thead><tr><th>Prioridad</th><th>Accion</th><th>Detalle</th></tr></thead>
+              <tbody id="nextActionsBody"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="panel" data-md-pane="resumen">
+          <h3>Alertas ejecutivas automaticas</h3>
+          <ul id="executiveAlertsList" class="list"></ul>
+        </article>
+
+        <article class="panel" data-md-pane="operacion">
+          <h3>Registrar venta rapida</h3>
+          <form id="saleForm" class="form-grid">
+            <label>Cliente<select id="saleClient" required></select></label>
+            <label>Producto<select id="saleProduct" required></select></label>
+            <label>Cantidad<input id="saleQty" type="number" min="1" required /></label>
+            <label>Precio unitario<input id="saleUnitPrice" type="number" min="0" required /></label>
+            <label>Vendedor<input id="saleVendor" type="text" required /></label>
+            <label>Fecha<input id="saleDate" type="date" required /></label>
+            <button class="btn brand" type="submit">Guardar venta</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="module" id="inventario">
+        <div id="inventarioSubtabs" class="module-subtabs" role="tablist" aria-label="Vistas de inventario">
+          <button class="mini-btn active" type="button" data-md-pane-btn="resumen" data-md-pane-help="Monitorea stock y estado de lotes. Usa esta vista para control diario rapido.">Resumen</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="registro" data-md-pane-help="Registra nuevos lotes con datos completos para mantener trazabilidad limpia.">Registro de lotes</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="movimientos" data-md-pane-help="Gestiona entradas/salidas y revisa el kardex para auditoria de inventario.">Movimientos y kardex</button>
+        </div>
+        <p id="inventarioGuide" class="module-guide">Monitorea stock y estado de lotes. Usa esta vista para control diario rapido.</p>
+
+        <div class="grid two">
+          <article class="panel" data-md-pane="registro">
+            <h3>Nuevo item inventario</h3>
+            <form id="inventoryForm" class="form-grid">
+              <label>Categoria<select id="invCategory"><option>Cafe verde</option><option>Cafe tostado</option><option>Cafe molido</option><option>Derivado</option></select></label>
+              <label>Origen<input id="invOrigin" type="text" required /></label>
+              <label>Lote<input id="invBatch" type="text" required /></label>
+              <label>Caducidad<input id="invExpiry" type="date" required /></label>
+              <label>Cantidad kg<input id="invQty" type="number" min="0.1" step="0.1" required /></label>
+              <label>Stock minimo<input id="invMin" type="number" min="0" step="0.1" required /></label>
+              <label>Costo kg<input id="invCost" type="number" min="0" step="0.01" required /></label>
+              <button class="btn brand" type="submit">Registrar item</button>
+            </form>
+          </article>
+          <article class="panel" data-md-pane="movimientos">
+            <h3>Kardex manual</h3>
+            <form id="movementForm" class="form-grid">
+              <label>Item<select id="moveItem" required></select></label>
+              <label>Tipo<select id="moveType"><option value="entrada">Entrada</option><option value="salida">Salida</option><option value="ajuste">Ajuste</option></select></label>
+              <label>Cantidad<input id="moveQty" type="number" min="0.1" step="0.1" required /></label>
+              <label>Nota<input id="moveNote" type="text" /></label>
+              <button class="btn brand" type="submit">Aplicar movimiento</button>
+            </form>
+            <ul id="inventoryAlerts" class="list"></ul>
+          </article>
+        </div>
+
+        <article class="panel" data-md-pane="resumen">
+          <h3>Inventario</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Categoria</th><th>Origen</th><th>Lote</th><th>Caducidad</th><th>Stock kg</th><th>Minimo</th><th>Estado</th><th>Costo</th><th>Acciones</th></tr></thead>
+              <tbody id="inventoryBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel" data-md-pane="movimientos">
+          <h3>Historial de movimientos</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Fecha</th><th>Item</th><th>Lote</th><th>Tipo</th><th>Cantidad</th><th>Stock resultante</th><th>Fuente</th><th>Nota</th></tr></thead>
+              <tbody id="kardexBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="module" id="productos">
+        <div id="productosSubtabs" class="module-subtabs" role="tablist" aria-label="Vistas de productos y precios">
+          <button class="mini-btn active" type="button" data-md-pane-btn="catalogo" data-md-pane-help="Consulta el catalogo, margenes y estado comercial de cada producto.">Catalogo</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="registro" data-md-pane-help="Crea productos nuevos con estructura completa para no perder consistencia.">Registro</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="precios" data-md-pane-help="Actualiza precios sin salir de foco y verifica el impacto por canal.">Precios</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="simulador" data-md-pane-help="Simula escenarios de margen antes de tomar decisiones de tarifa.">Simulador</button>
+        </div>
+        <p id="productosGuide" class="module-guide">Consulta el catalogo, margenes y estado comercial de cada producto.</p>
+
+        <div class="grid two">
+          <article class="panel" data-md-pane="registro">
+            <h3>Producto</h3>
+            <form id="productForm" class="form-grid">
+              <label>Nombre<input id="prodName" type="text" required /></label>
+              <label>Tipo cafe<input id="prodType" type="text" required /></label>
+              <label>Origen<input id="prodOrigin" type="text" required /></label>
+              <label>Tueste<input id="prodRoast" type="text" required /></label>
+              <label>Presentacion g<input id="prodPresentation" type="number" min="50" step="50" required /></label>
+              <label>Linea<select id="prodCategory"><option>Cafe tostado</option><option>Cafe molido</option><option>Derivado</option></select></label>
+              <label>Mayorista<input id="prodWholesale" type="number" min="0" step="0.01" required /></label>
+              <label>Minorista<input id="prodRetail" type="number" min="0" step="0.01" required /></label>
+              <label>Volumen<input id="prodVolume" type="number" min="0" step="0.01" required /></label>
+              <label>Costo produccion<input id="prodCost" type="number" min="0" step="0.01" required /></label>
+              <button class="btn brand" type="submit">Crear producto</button>
+            </form>
+          </article>
+          <article class="panel" data-md-pane="precios">
+            <h3>Actualizar precios</h3>
+            <form id="priceForm" class="form-grid">
+              <label>Producto<select id="priceProduct"></select></label>
+              <label>Nuevo mayorista<input id="newWholesale" type="number" min="0" step="0.01" required /></label>
+              <label>Nuevo minorista<input id="newRetail" type="number" min="0" step="0.01" required /></label>
+              <label>Nuevo volumen<input id="newVolume" type="number" min="0" step="0.01" required /></label>
+              <button class="btn brand" type="submit">Guardar cambio</button>
+            </form>
+          </article>
+        </div>
+        <article class="panel" data-md-pane="simulador">
+          <h3>Simulador financiero</h3>
+          <form id="scenarioForm" class="form-grid">
+            <label>Producto<select id="scenarioProduct" required></select></label>
+            <label>Unidades<input id="scenarioUnits" type="number" min="1" required /></label>
+            <label>Delta precio %<input id="scenarioPriceDelta" type="number" step="0.1" value="0" required /></label>
+            <label>Delta costo %<input id="scenarioCostDelta" type="number" step="0.1" value="0" required /></label>
+            <button class="btn brand" type="submit">Simular escenario</button>
+          </form>
+          <ul id="scenarioResult" class="list"></ul>
+        </article>
+        <article class="panel" data-md-pane="catalogo">
+          <h3>Catalogo y rentabilidad</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Producto</th><th>Tipo</th><th>Origen</th><th>Tueste</th><th>Presentacion</th><th>Mayorista</th><th>Minorista</th><th>Volumen</th><th>Costo</th><th>Margen</th><th>Ult cambio</th><th>Acciones</th></tr></thead>
+              <tbody id="productsBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="module" id="clientes">
+        <div id="clientesSubtabs" class="module-subtabs" role="tablist" aria-label="Vistas de clientes">
+          <button class="mini-btn active" type="button" data-md-pane-btn="resumen" data-md-pane-help="Revisa segmentacion y salud comercial de clientes en una vista limpia.">Resumen</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="registro" data-md-pane-help="Registra clientes nuevos con datos completos y consistentes.">Registro</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="base" data-md-pane-help="Administra la base de clientes y ejecuta acciones sobre cada cuenta.">Base de clientes</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="360" data-md-pane-help="Vista 360 del cliente: valor, actividad, riesgo y accion recomendada para seguimiento.">Vista 360</button>
+        </div>
+        <p id="clientesGuide" class="module-guide">Revisa segmentacion y salud comercial de clientes en una vista limpia.</p>
+
+        <div class="grid two">
+          <article class="panel" data-md-pane="registro">
+            <h3>Nuevo cliente</h3>
+            <form id="clientForm" class="form-grid">
+              <label>Nombre<input id="clientName" type="text" required /></label>
+              <label>Segmento<select id="clientSegment"><option>Mayorista</option><option>Minorista</option><option>Exportacion</option><option>HORECA</option></select></label>
+              <label>Ciudad<input id="clientCity" type="text" required /></label>
+              <label>Region<input id="clientRegion" type="text" required /></label>
+              <label>Email<input id="clientEmail" type="email" required /></label>
+              <label>Telefono<input id="clientPhone" type="text" required /></label>
+              <label>Total compras<input id="clientTotal" type="number" min="0" step="0.01" required /></label>
+              <label>Total pedidos<input id="clientOrders" type="number" min="0" required /></label>
+              <label>Ultima compra<input id="clientLastPurchase" type="date" required /></label>
+              <button class="btn brand" type="submit">Guardar cliente</button>
+            </form>
+          </article>
+          <article class="panel" data-md-pane="resumen">
+            <h3>Segmentacion automatica</h3>
+            <ul class="list" id="clientInsights"></ul>
+          </article>
+        </div>
+        <article class="panel" data-md-pane="base">
+          <h3>Base de clientes</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Cliente</th><th>Segmento</th><th>Ubicacion</th><th>Historial</th><th>Ticket</th><th>Frecuencia</th><th>CLV</th><th>Clase</th><th>Estado</th><th>Acciones</th></tr></thead>
+              <tbody id="clientsBody"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="panel" data-md-pane="360">
+          <h3>Cliente 360 y seguimiento</h3>
+          <ul id="client360Summary" class="list"></ul>
+          <div class="table-wrap compact-table">
+            <table class="mini-table">
+              <thead><tr><th>Cliente</th><th>Clase</th><th>Ult. compra</th><th>Dias sin compra</th><th>WhatsApp</th><th>Tareas</th><th>NPS</th><th>Riesgo</th><th>Siguiente accion</th></tr></thead>
+              <tbody id="client360Body"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="module" id="prospectos">
+        <div id="prospectSubtabs" class="wa-subtabs" role="tablist" aria-label="Pestanas de prospectos">
+          <button class="mini-btn active" type="button" data-pr-pane-btn="resumen">Resumen</button>
+          <button class="mini-btn" type="button" data-pr-pane-btn="tareas">Tareas</button>
+          <button class="mini-btn" type="button" data-pr-pane-btn="leads">Leads</button>
+        </div>
+
+        <div class="grid two" data-pr-pane="resumen">
+          <article class="panel">
+            <h3>Lead</h3>
+            <form id="leadForm" class="form-grid">
+              <label>Prospecto<input id="leadName" type="text" required /></label>
+              <label>Canal<input id="leadChannel" type="text" required /></label>
+              <label>Segmento<select id="leadSegment"><option>Mayorista</option><option>Minorista</option><option>Exportacion</option><option>HORECA</option></select></label>
+              <label>Estado<select id="leadStatus"><option>Contactado</option><option>En negociacion</option><option>Propuesta enviada</option><option>No concretado</option><option>Cliente ganado</option></select></label>
+              <label>Valor<input id="leadValue" type="number" min="0" step="0.01" required /></label>
+              <label>Responsable<input id="leadOwner" type="text" required /></label>
+              <label>Proxima accion<input id="leadNextAction" type="date" required /></label>
+              <label class="full">Notas<textarea id="leadNotes"></textarea></label>
+              <button class="btn brand" type="submit">Guardar lead</button>
+            </form>
+          </article>
+          <article class="panel">
+            <h3>Interacciones</h3>
+            <form id="interactionForm" class="form-grid">
+              <label>Lead<select id="interactionLead"></select></label>
+              <label>Tipo<select id="interactionType"><option>Llamada</option><option>Correo</option><option>Visita</option><option>Demo</option></select></label>
+              <label>Actualizar estado<select id="interactionStatus"><option value="">Sin cambio</option><option>Contactado</option><option>En negociacion</option><option>Propuesta enviada</option><option>No concretado</option><option>Cliente ganado</option></select></label>
+              <label>Recordatorio<input id="interactionReminder" type="date" /></label>
+              <label class="full">Detalle<textarea id="interactionNote" required></textarea></label>
+              <button class="btn brand" type="submit">Agregar interaccion</button>
+            </form>
+          </article>
+        </div>
+        <article class="panel" data-pr-pane="resumen">
+          <h3>Embudo</h3>
+          <div class="bars" id="funnelBars"></div>
+        </article>
+        <div class="grid two" data-pr-pane="resumen">
+          <article class="panel">
+            <h3>SLA comercial</h3>
+            <ul id="pipelineSlaList" class="list"></ul>
+          </article>
+          <article class="panel">
+            <h3>Carga por responsable</h3>
+            <div class="bars" id="ownerSlaBars"></div>
+          </article>
+        </div>
+        <article class="panel" data-pr-pane="resumen">
+          <h3>Leads fuera de SLA</h3>
+          <ul id="slaLeadList" class="list"></ul>
+        </article>
+        <article class="panel" data-pr-pane="resumen">
+          <h3>Forecast ponderado por etapa</h3>
+          <ul id="pipelineForecastList" class="list"></ul>
+          <div class="table-wrap compact-table">
+            <table class="mini-table">
+              <thead><tr><th>Etapa</th><th>Leads</th><th>Valor bruto</th><th>Probabilidad</th><th>Valor ponderado</th><th>Edad promedio</th></tr></thead>
+              <tbody id="pipelineForecastBody"></tbody>
+            </table>
+          </div>
+        </article>
+        <div class="grid two" data-pr-pane="tareas">
+          <article class="panel">
+            <h3>Tareas comerciales</h3>
+            <form id="taskForm" class="form-grid">
+              <label>Titulo<input id="taskTitle" type="text" required /></label>
+              <label>Responsable<input id="taskOwner" type="text" required /></label>
+              <label>Prioridad
+                <select id="taskPriority">
+                  <option>Alta</option>
+                  <option selected>Media</option>
+                  <option>Baja</option>
+                </select>
+              </label>
+              <label>Fecha limite<input id="taskDueDate" type="date" required /></label>
+              <label>Lead relacionado<select id="taskLead"></select></label>
+              <label>Canal
+                <select id="taskChannel">
+                  <option>Llamada</option>
+                  <option>WhatsApp</option>
+                  <option>Correo</option>
+                  <option>Visita</option>
+                </select>
+              </label>
+              <label class="full">Detalle<textarea id="taskNotes"></textarea></label>
+              <button class="btn brand" type="submit">Guardar tarea</button>
+            </form>
+          </article>
+          <article class="panel">
+            <h3>Tablero de tareas</h3>
+            <ul id="taskSummaryList" class="list"></ul>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Creada</th><th>Titulo</th><th>Responsable</th><th>Lead</th><th>Canal</th><th>Prioridad</th><th>Vence</th><th>Estado</th><th>Accion</th></tr></thead>
+                <tbody id="tasksBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+        <article class="panel" data-pr-pane="leads">
+          <h3>Leads</h3>
+          <div class="table-wrap"><table><thead><tr><th>Lead</th><th>Canal</th><th>Estado</th><th>Valor</th><th>Responsable</th><th>Proxima accion</th><th>Interacciones</th><th>Acciones</th></tr></thead><tbody id="leadsBody"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="module" id="oportunidades">
+        <div id="oportunidadesSubtabs" class="module-subtabs" role="tablist" aria-label="Vistas de oportunidades no concretadas">
+          <button class="mini-btn active" type="button" data-md-pane-btn="resumen" data-md-pane-help="Analiza causas de no concretar y vigila la conversion total comercial.">Resumen</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="registro" data-md-pane-help="Registra oportunidades perdidas con detalle para aprender del proceso.">Registro</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="historial" data-md-pane-help="Consulta historial para seguimiento, limpieza y decisiones de recuperacion.">Historial</button>
+        </div>
+        <p id="oportunidadesGuide" class="module-guide">Analiza causas de no concretar y vigila la conversion total comercial.</p>
+
+        <div class="grid two">
+          <article class="panel" data-md-pane="registro">
+            <h3>Oportunidad perdida</h3>
+            <form id="lostDealForm" class="form-grid">
+              <label>Lead<select id="lostLead"></select></label>
+              <label>Motivo<select id="lostReason"><option>Precio</option><option>Competencia</option><option>Falta de seguimiento</option><option>Producto no adecuado</option></select></label>
+              <label>Valor<input id="lostValue" type="number" min="0" step="0.01" required /></label>
+              <label>Fecha<input id="lostDate" type="date" required /></label>
+              <label class="full">Notas<textarea id="lostNotes"></textarea></label>
+              <button class="btn brand" type="submit">Guardar perdida</button>
+            </form>
+          </article>
+          <article class="panel" data-md-pane="resumen">
+            <h3>Causas y conversion</h3>
+            <div class="bars" id="lostReasonBars"></div>
+            <p>Conversion total: <strong id="conversionDetail">0%</strong></p>
+          </article>
+        </div>
+        <article class="panel" data-md-pane="historial">
+          <h3>Historial de no concretadas</h3>
+          <div class="table-wrap"><table><thead><tr><th>Lead</th><th>Motivo</th><th>Valor</th><th>Fecha</th><th>Notas</th><th>Acciones</th></tr></thead><tbody id="lostDealsBody"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="module" id="churn">
+        <div id="churnSubtabs" class="module-subtabs" role="tablist" aria-label="Vistas de perdida de clientes">
+          <button class="mini-btn active" type="button" data-md-pane-btn="resumen" data-md-pane-help="Observa clientes en riesgo y estado general de abandono en una sola vista.">Resumen</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="registro" data-md-pane-help="Registra casos de churn con estrategia clara de recuperacion.">Registro</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="seguimiento" data-md-pane-help="Haz seguimiento del historial de abandono y su evolucion.">Seguimiento</button>
+        </div>
+        <p id="churnGuide" class="module-guide">Observa clientes en riesgo y estado general de abandono en una sola vista.</p>
+
+        <div class="grid two">
+          <article class="panel" data-md-pane="registro">
+            <h3>Registrar churn</h3>
+            <form id="churnForm" class="form-grid">
+              <label>Cliente<select id="churnClient"></select></label>
+              <label>Motivo<select id="churnReason"><option>Precio alto</option><option>Competencia</option><option>Servicio</option><option>Portafolio</option><option>Inactividad</option></select></label>
+              <label>Fecha<input id="churnDate" type="date" required /></label>
+              <label>Estrategia<input id="churnStrategy" type="text" required /></label>
+              <button class="btn brand" type="submit">Guardar churn</button>
+            </form>
+          </article>
+          <article class="panel" data-md-pane="resumen">
+            <h3>Clientes en riesgo</h3>
+            <ul class="list" id="riskClientsList"></ul>
+          </article>
+        </div>
+        <article class="panel" data-md-pane="seguimiento">
+          <h3>Historial de abandono</h3>
+          <div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Motivo</th><th>Fecha</th><th>Estrategia</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="churnBody"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="module" id="proveedores">
+        <div id="proveedoresSubtabs" class="module-subtabs" role="tablist" aria-label="Vistas de proveedores">
+          <button class="mini-btn active" type="button" data-md-pane-btn="resumen" data-md-pane-help="Compara costos y desempeno para evaluar rapidamente tu red de proveedores.">Resumen</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="registro" data-md-pane-help="Registra o actualiza proveedores con metricas clave de calidad y cumplimiento.">Registro</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="ranking" data-md-pane-help="Consulta ranking y detalle operativo para decisiones de compra.">Ranking y detalle</button>
+        </div>
+        <p id="proveedoresGuide" class="module-guide">Compara costos y desempeno para evaluar rapidamente tu red de proveedores.</p>
+
+        <div class="grid two">
+          <article class="panel" data-md-pane="registro">
+            <h3>Nuevo proveedor</h3>
+            <form id="supplierForm" class="form-grid">
+              <label>Nombre<input id="supplierName" type="text" required /></label>
+              <label>Tipo<select id="supplierType"><option>Productor de cafe</option><option>Insumos</option><option>Empaques</option></select></label>
+              <label>Ciudad<input id="supplierCity" type="text" required /></label>
+              <label>Calidad<input id="supplierQuality" type="number" min="1" max="10" required /></label>
+              <label>Cumplimiento<input id="supplierCompliance" type="number" min="1" max="10" required /></label>
+              <label>Precio<input id="supplierPrice" type="number" min="1" max="10" required /></label>
+              <label>Compra acumulada<input id="supplierSpend" type="number" min="0" step="0.01" required /></label>
+              <label>Ultima compra<input id="supplierLastPurchase" type="date" required /></label>
+              <button class="btn brand" type="submit">Guardar proveedor</button>
+            </form>
+          </article>
+          <article class="panel" data-md-pane="resumen">
+            <h3>Comparativo de costos</h3>
+            <div class="bars" id="supplierCostBars"></div>
+          </article>
+        </div>
+        <article class="panel" data-md-pane="ranking">
+          <h3>Desempeno de proveedores</h3>
+          <div class="table-wrap"><table><thead><tr><th>Proveedor</th><th>Tipo</th><th>Ciudad</th><th>Calidad</th><th>Cumplimiento</th><th>Precio</th><th>Indice</th><th>Compra acumulada</th><th>Acciones</th></tr></thead><tbody id="suppliersBody"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="module" id="satisfaccion">
+        <div id="satSubtabs" class="wa-subtabs" role="tablist" aria-label="Pestanas de satisfaccion">
+          <button class="mini-btn active" type="button" data-sat-pane-btn="resumen">Resumen</button>
+          <button class="mini-btn" type="button" data-sat-pane-btn="encuestas">Encuestas</button>
+        </div>
+
+        <div class="grid two" data-sat-pane="resumen">
+          <article class="panel">
+            <h3>Encuesta post-venta</h3>
+            <form id="surveyForm" class="form-grid">
+              <label>Cliente<select id="surveyClient"></select></label>
+              <label>Fecha<input id="surveyDate" type="date" required /></label>
+              <label>NPS<input id="surveyNps" type="number" min="0" max="10" required /></label>
+              <label>Satisfaccion<input id="surveyScore" type="number" min="0" max="10" required /></label>
+              <label>Respuesta horas<input id="surveyResponse" type="number" min="0" required /></label>
+              <label>Resuelto<select id="surveyResolved"><option value="true">Si</option><option value="false">No</option></select></label>
+              <label class="full">Queja<textarea id="surveyComplaint"></textarea></label>
+              <button class="btn brand" type="submit">Guardar encuesta</button>
+            </form>
+          </article>
+          <article class="panel">
+            <h3>Indicadores</h3>
+            <ul class="list" id="satisfactionInsights"></ul>
+          </article>
+        </div>
+        <article class="panel" data-sat-pane="encuestas">
+          <h3>Quejas y reclamos</h3>
+          <div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Fecha</th><th>NPS</th><th>Satisfaccion</th><th>Queja</th><th>Respuesta</th><th>Resuelto</th><th>Acciones</th></tr></thead><tbody id="surveysBody"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="module" id="automatizacion">
+        <article class="panel" data-wa-pane="resumen">
+          <h3>Modo de trabajo</h3>
+          <p id="waModeHint" class="mode-hint">Modo actual: wa.me con envio manual por lote.</p>
+          <div id="waModeSwitch" class="mode-switch" role="group" aria-label="Modo de interfaz">
+            <button class="mini-btn active" type="button" data-wa-ui-mode="basic">Modo basico</button>
+            <button class="mini-btn" type="button" data-wa-ui-mode="advanced">Modo avanzado</button>
+          </div>
+          <p id="waModeExplain" class="hint-inline">Modo basico: vista limpia con lo esencial para configurar, enviar y monitorear.</p>
+          <label class="check-row">
+            <input id="waFocusMode" type="checkbox" checked />
+            <span>Vista enfocada: mostrar solo lo esencial de cada paso</span>
+          </label>
+          <p id="waFocusHint" class="hint-inline">Vista enfocada activa: se ocultan paneles secundarios para reducir saturacion.</p>
+        </article>
+
+        <div id="waSubtabs" class="wa-subtabs" role="tablist" aria-label="Pestanas de automatizacion">
+          <button class="mini-btn active" type="button" data-wa-pane-btn="resumen">Ruta rapida</button>
+          <button class="mini-btn" type="button" data-wa-pane-btn="setup">Paso 1: Configurar</button>
+          <button class="mini-btn" type="button" data-wa-pane-btn="plantillas">Paso 2: Plantillas</button>
+          <button class="mini-btn" type="button" data-wa-pane-btn="asistente">Paso 3: Asistente</button>
+          <button class="mini-btn" type="button" data-wa-pane-btn="campanas">Paso 4: Enviar</button>
+          <button class="mini-btn" type="button" data-wa-pane-btn="autopilot">Avanzado: Automatizar</button>
+          <button class="mini-btn" type="button" data-wa-pane-btn="analitica">Seguimiento</button>
+        </div>
+        <p id="waPaneGuide" class="module-guide">Ruta rapida: revisa el progreso y entra al paso sugerido. En modo basico se muestran solo los pasos esenciales.</p>
+
+        <article class="panel" data-wa-pane="resumen">
+          <h3>Ruta simple paso a paso</h3>
+          <p class="hint-inline">Avanza en orden. Cada boton te lleva directo al paso correcto.</p>
+          <div class="wa-journey-progress">
+            <div id="waJourneyProgressFill" class="wa-journey-progress-fill"></div>
+          </div>
+          <p id="waJourneyProgressText" class="hint-inline">Progreso: 0/4 pasos listos.</p>
+          <div id="waJourneyCards" class="wa-journey-grid"></div>
+          <p id="waJourneyNext" class="mode-hint">Siguiente accion recomendada: configurar canal de envio.</p>
+        </article>
+
+        <div class="grid two" data-wa-pane="setup">
+          <article class="panel">
+            <h3>Paso 1: Configuracion WhatsApp</h3>
+            <form id="waSettingsForm" class="form-grid">
+              <label>Canal de envio
+                <select id="waProvider" required>
+                  <option value="wa_link">Enlaces wa.me</option>
+                  <option value="meta_cloud">Meta Cloud API</option>
+                </select>
+              </label>
+              <label>Numero de WhatsApp del negocio<input id="waBusinessPhone" type="text" placeholder="+57 314 2836314" required /></label>
+              <label class="wa-meta-field">Phone Number ID (Meta, NO el numero +1)<input id="waPhoneNumberId" type="text" inputmode="numeric" placeholder="Ej: 1045464288646318" /></label>
+              <label class="wa-meta-field">Access Token (solo Meta)<input id="waAccessToken" type="password" autocomplete="off" placeholder="EAAB..." /></label>
+              <p class="hint-inline full wa-meta-field">Tip: toma este dato de Meta en "Identificador de numero de telefono". Aqui va el ID numerico, no un numero de celular.</p>
+              <p id="waProviderHelp" class="hint-inline full">Sugerido para empezar: wa.me. Si quieres envio totalmente automatico, usa Meta Cloud API.</p>
+              <label class="full check-row">
+                <input id="waAutoSend" type="checkbox" />
+                <span>Enviar automaticamente al preparar audiencia</span>
+              </label>
+              <p id="waAutoSendHelp" class="hint-inline full">Con wa.me se abre WhatsApp Web. Con Meta Cloud API se envia directo desde CRM.</p>
+              <p class="hint-inline full">Webhook real Meta: configura callback en <code>/api/meta/whatsapp/webhook</code> y luego usa "Sincronizar webhook" para forzar lectura inmediata.</p>
+              <button class="btn brand" type="submit">Guardar y aplicar</button>
+            </form>
+            <div class="inline-actions">
+              <select id="waTestClient"></select>
+              <input id="waTestPhone" type="text" placeholder="+57 313 6589680" />
+              <button class="btn" id="waTestBtn" type="button">Enviar mensaje ahora</button>
+            </div>
+          </article>
+          <article class="panel wa-detail-block">
+            <h3>Checklist de activacion</h3>
+            <ul id="waSetupChecklist" class="list"></ul>
+          </article>
+          <article class="panel wa-advanced">
+            <h3>Panel tecnico API/Worker</h3>
+            <div class="inline-actions">
+              <button class="btn" id="waRefreshTechBtn" type="button">Actualizar estado tecnico</button>
+            </div>
+            <ul id="waTechChecklist" class="list"></ul>
+            <div class="table-wrap compact-table">
+              <table class="mini-table">
+                <thead><tr><th>Componente</th><th>Estado</th><th>Detalle</th></tr></thead>
+                <tbody id="waTechMatrixBody"></tbody>
+              </table>
+            </div>
+            <p class="section-mini">Errores recientes</p>
+            <div class="table-wrap compact-table">
+              <table class="mini-table">
+                <thead><tr><th>Fecha</th><th>Destino</th><th>Error</th></tr></thead>
+                <tbody id="waTechErrorsBody"></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="panel wa-advanced">
+            <h3>Paso 2: Plantillas inteligentes</h3>
+            <p class="hint-inline">En modo basico, administra plantillas desde la pestana "Paso 2: Plantillas".</p>
+          </article>
+        </div>
+
+        <article class="panel" data-wa-pane="plantillas">
+          <h3>Paso 2: Plantillas inteligentes</h3>
+          <p class="hint-inline">Aqui gestionas plantillas sin mezclarlo con campanas ni configuracion tecnica.</p>
+          <form id="waTemplateForm" class="form-grid">
+            <input id="waTemplateId" type="hidden" />
+            <label>Nombre<input id="waTemplateName" type="text" required /></label>
+            <label>Tipo
+              <select id="waTemplateType" required>
+                <option value="reactivacion">Reactivacion</option>
+                <option value="upsell">Upsell</option>
+                <option value="cobranza">Cobranza</option>
+                <option value="postventa">Postventa</option>
+                <option value="general">General</option>
+              </select>
+            </label>
+            <label class="full">Mensaje
+              <textarea id="waTemplateBody" required>Hola {cliente}, te saluda CRM Cafe Integral. Queremos apoyarte con una oferta personalizada para tu segmento {segmento}. Podemos coordinar hoy?</textarea>
+            </label>
+            <button class="btn brand" type="submit">Guardar plantilla</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Nombre</th><th>Tipo</th><th>Mensaje</th><th>Acciones</th></tr></thead>
+              <tbody id="waTemplatesBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel" data-wa-pane="campanas">
+          <h3>Paso 4: Envio WhatsApp</h3>
+          <p id="waCampaignHelp" class="hint-inline">Prepara audiencia y envia. Si autoenvio esta activo, el CRM ejecuta el lote al preparar.</p>
+          <form id="waCampaignForm" class="form-grid">
+            <label>Audiencia
+              <select id="waAudience" required>
+                <option value="risk">Clientes en riesgo</option>
+                <option value="inactive">Clientes inactivos</option>
+                <option value="class_a">Clientes clase A</option>
+                <option value="active">Clientes activos</option>
+              </select>
+            </label>
+            <label>Plantilla<select id="waTemplateSelect" required></select></label>
+            <label class="full">Mensaje editable
+              <textarea id="waTemplateDraft" required></textarea>
+            </label>
+            <button class="btn brand" type="submit">1) Preparar audiencia</button>
+          </form>
+          <div class="inline-actions">
+            <button class="btn" id="waSendBatchBtn" type="button">2) Enviar lote manual</button>
+          </div>
+          <ul id="waCampaignList" class="list"></ul>
+          <div class="wa-detail-block">
+            <div class="table-wrap compact-table">
+              <table class="mini-table">
+                <thead><tr><th>Estado</th><th>Total</th><th>Detalle</th></tr></thead>
+                <tbody id="waCampaignSummaryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <div class="grid two" data-wa-pane="asistente">
+          <article class="panel">
+            <h3>Asistente rapido (3 clics)</h3>
+            <form id="waWizardForm" class="form-grid">
+              <label>Objetivo comercial
+                <select id="waWizardAudience" required>
+                  <option value="risk">Reactivar clientes en riesgo</option>
+                  <option value="inactive">Recuperar clientes inactivos</option>
+                  <option value="class_a">Upsell clientes clase A</option>
+                  <option value="active">Seguimiento clientes activos</option>
+                </select>
+              </label>
+              <label>Plantilla sugerida<select id="waWizardTemplate" required></select></label>
+              <label>Modo de ejecucion
+                <select id="waWizardMode" required>
+                  <option value="manual">Manual (revisas antes de enviar)</option>
+                  <option value="auto">Automatico (prepara y envia)</option>
+                </select>
+              </label>
+              <label>Estrategia
+                <select id="waWizardStrategy" required>
+                  <option value="lote_simple">Lote simple</option>
+                  <option value="seguimiento_3_pasos">Secuencia 3 pasos</option>
+                </select>
+              </label>
+              <label class="full">Vista previa del primer mensaje
+                <textarea id="waWizardPreview" required></textarea>
+              </label>
+              <button class="btn brand" type="submit">Aplicar y preparar ahora</button>
+            </form>
+          </article>
+          <article class="panel wa-detail-block">
+            <h3>Guia del asistente</h3>
+            <ul id="waWizardChecklist" class="list"></ul>
+            <div class="table-wrap compact-table">
+              <table class="mini-table">
+                <thead><tr><th>Paso</th><th>Resultado esperado</th></tr></thead>
+                <tbody id="waWizardFlowBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid two" data-wa-pane="autopilot">
+          <article class="panel">
+            <h3>Autopilot y Compliance</h3>
+            <form id="waAutomationForm" class="form-grid">
+              <label class="full check-row">
+                <input id="waAutoPilotEnabled" type="checkbox" />
+                <span>Activar autopilot de campanas por evento</span>
+              </label>
+              <label class="full check-row">
+                <input id="waRuleRisk" type="checkbox" />
+                <span>Regla: clientes en riesgo (60+ dias)</span>
+              </label>
+              <label class="full check-row">
+                <input id="waRuleInactive" type="checkbox" />
+                <span>Regla: clientes inactivos (120+ dias)</span>
+              </label>
+              <label class="full check-row">
+                <input id="waSequenceEnabled" type="checkbox" />
+                <span>Activar secuencia automatica (1er mensaje + seguimiento + cierre)</span>
+              </label>
+              <label>Seguimiento horas<input id="waReminderHours" type="number" min="6" max="240" required /></label>
+              <label>Cierre horas<input id="waClosureHours" type="number" min="24" max="480" required /></label>
+              <label>Cooldown dias<input id="waCooldownDays" type="number" min="1" max="90" required /></label>
+              <label class="full check-row">
+                <input id="waWebhookAutoReply" type="checkbox" />
+                <span>Webhook: marcar respuesta automaticamente (Meta)</span>
+              </label>
+              <label class="full check-row">
+                <input id="waSmartEnabled" type="checkbox" />
+                <span>Reglas inteligentes habilitadas</span>
+              </label>
+              <label class="full check-row">
+                <input id="waSmartKeywordReply" type="checkbox" />
+                <span>Auto-responder por palabras clave (precio, catalogo, pedido, horario)</span>
+              </label>
+              <label>No respuesta (horas)<input id="waSmartNoReplyHours" type="number" min="1" max="120" required /></label>
+              <label>Escalar en (horas)<input id="waSmartEscalateHours" type="number" min="2" max="240" required /></label>
+              <label>Responsable escalamiento<input id="waSmartEscalateOwner" type="text" /></label>
+              <label class="full check-row">
+                <input id="waSmartEscalateTask" type="checkbox" />
+                <span>Crear tarea comercial automatica al escalar</span>
+              </label>
+              <label class="full">Mapa de keywords (una por linea)
+                <textarea id="waSmartKeywordMap" placeholder="precio|precios => Hola {cliente}, te comparto precios vigentes y opciones segun tu segmento {segmento}.&#10;catalogo|portafolio => Claro {cliente}, te envio el catalogo actualizado con presentaciones y volumen.&#10;pedido|orden => Perfecto {cliente}, te ayudo con tu pedido y tiempo estimado de entrega."></textarea>
+              </label>
+              <label class="full">Respuesta por defecto (si no hay keyword)
+                <textarea id="waSmartDefaultReply" placeholder="Gracias por escribirnos, {cliente}. En minutos te responde un asesor con el detalle."></textarea>
+              </label>
+              <label>Ventana inicia (hora)<input id="waWindowStart" type="number" min="0" max="23" required /></label>
+              <label>Ventana termina (hora)<input id="waWindowEnd" type="number" min="1" max="24" required /></label>
+              <label>Max envios por hora<input id="waMaxPerHour" type="number" min="1" max="200" required /></label>
+              <label class="full check-row">
+                <input id="waExcludeSunday" type="checkbox" />
+                <span>Excluir domingos</span>
+              </label>
+              <label class="full">Feriados (AAAA-MM-DD, uno por linea o coma)
+                <textarea id="waHolidayDates" placeholder="2026-01-01&#10;2026-12-25"></textarea>
+              </label>
+              <label class="full check-row">
+                <input id="waABEnabled" type="checkbox" />
+                <span>Activar A/B testing por audiencia</span>
+              </label>
+              <label class="full check-row">
+                <input id="waABAutoPromote" type="checkbox" />
+                <span>Auto-promover variante ganadora</span>
+              </label>
+              <label>Minimo muestra A/B<input id="waABMinSample" type="number" min="2" max="100" required /></label>
+              <button class="btn brand" type="submit">Guardar autopilot</button>
+            </form>
+            <div class="inline-actions">
+              <button class="btn" id="waRunAutomationBtn" type="button">Ejecutar ciclo ahora</button>
+              <button class="btn" id="waWebhookBtn" type="button">Sincronizar webhook</button>
+            </div>
+            <p id="waAutomationHint" class="hint-inline">Autopilot inactivo.</p>
+          </article>
+          <article class="panel wa-detail-block">
+            <h3>Centro de control automatico</h3>
+            <ul id="waAutoKpiList" class="list"></ul>
+            <p class="section-mini">Seguimiento envio-lectura-respuesta</p>
+            <ul id="waTrackingSummary" class="list"></ul>
+            <p class="section-mini">Bitacora automatica</p>
+            <ul id="waAutomationFeed" class="list"></ul>
+          </article>
+        </div>
+
+        <article class="panel wa-detail-block" data-wa-pane="resumen">
+          <h3>Estado rapido</h3>
+          <ul id="waBasicStatusList" class="list"></ul>
+          <p class="section-mini">Guia de estados</p>
+          <ul id="waStateGuide" class="list"></ul>
+        </article>
+
+        <article class="panel wa-advanced" data-wa-pane="autopilot">
+          <h3>Cola automatica y secuencias</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Creado</th><th>Programado</th><th>Cliente</th><th>Audiencia</th><th>Paso</th><th>Estado</th><th>Detalle</th><th>Accion</th></tr></thead>
+              <tbody id="waQueueBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel wa-advanced" data-wa-pane="autopilot">
+          <h3>A/B Testing de plantillas</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Audiencia</th><th>Variante A</th><th>Variante B</th><th>Ganador</th><th>Actualizado</th></tr></thead>
+              <tbody id="waABBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <div class="grid two wa-advanced" data-wa-pane="analitica">
+          <article class="panel">
+            <h3>Metricas WhatsApp</h3>
+            <div id="waStatusStack" class="wa-status-stack"></div>
+            <div class="table-wrap compact-table">
+              <table class="mini-table">
+                <thead><tr><th>Estado</th><th>Total</th><th>Participacion</th><th>Visual</th></tr></thead>
+                <tbody id="waStatusTableBody"></tbody>
+              </table>
+            </div>
+            <p class="section-mini">Engagement por audiencia</p>
+            <div class="bars" id="waAudienceBars"></div>
+            <ul id="waMetricsList" class="list"></ul>
+          </article>
+          <article class="panel">
+            <h3>Historial de envios</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Fecha</th><th>Cliente</th><th>Plantilla</th><th>Proveedor</th><th>Estado</th><th>Accion</th></tr></thead>
+                <tbody id="waLogBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+        <article class="panel wa-advanced" data-wa-pane="analitica">
+          <h3>Tablero visual de conversaciones</h3>
+          <div id="waKanbanBoard" class="wa-kanban-board"></div>
+          <div class="table-wrap compact-table">
+            <table class="mini-table">
+              <thead><tr><th>Estado</th><th>Total</th><th>Con seguimiento</th><th>Sin seguimiento</th></tr></thead>
+              <tbody id="waStatusMatrixBody"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="panel wa-advanced" data-wa-pane="analitica">
+          <h3>Seguimiento por conversacion</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Cliente</th><th>Ultimo estado</th><th>Enviado</th><th>Leido</th><th>Respondido</th><th>Proximo seguimiento</th><th>Accion</th></tr></thead>
+              <tbody id="waConversationBody"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="panel wa-advanced" data-wa-pane="analitica">
+          <h3>Vista de mensaje</h3>
+          <pre id="waMessagePreview" class="mono">Selecciona "Ver mensaje" en el historial para revisar detalle.</pre>
+        </article>
+      </section>
+
+      <section class="module" id="entregables">
+        <div id="entregablesSubtabs" class="module-subtabs" role="tablist" aria-label="Vistas de arquitectura y manuales">
+          <button class="mini-btn active" type="button" data-md-pane-btn="guia" data-md-pane-help="Empieza aqui: resumen funcional del CRM y mapa rapido de uso por modulo.">Guia rapida</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="arquitectura" data-md-pane-help="Detalle tecnico del sistema: arquitectura, modelo de datos y schema base.">Arquitectura</button>
+          <button class="mini-btn" type="button" data-md-pane-btn="manuales" data-md-pane-help="Documentacion de operacion diaria para uso funcional y tecnico del CRM.">Manuales</button>
+        </div>
+        <p id="entregablesGuide" class="module-guide">Empieza aqui: resumen funcional del CRM y mapa rapido de uso por modulo.</p>
+
+        <article class="panel" data-md-pane="guia">
+          <h3>Guia rapida de pestanas</h3>
+          <ul class="list">
+            <li>Dashboard: vista ejecutiva con KPIs, prioridades del dia y bitacora operativa.</li>
+            <li>Inventarios: control de lotes, kardex y alertas de reposicion/caducidad.</li>
+            <li>Productos y Precios: portafolio comercial, margenes y actualizacion de tarifas.</li>
+            <li>Clientes: base comercial, segmentacion, CLV y salud de cartera.</li>
+            <li>Prospectos: embudo de ventas, estado del lead e interacciones.</li>
+            <li>No concretadas: causas de oportunidades perdidas y conversion acumulada.</li>
+            <li>Perdida de clientes: churn y acciones de recuperacion.</li>
+            <li>Proveedores: desempeno de abastecimiento y costo/calidad.</li>
+            <li>Satisfaccion: NPS, quejas, tiempos de respuesta y resolucion.</li>
+            <li>Arquitectura y manuales: referencia tecnica y operativa del CRM.</li>
+          </ul>
+        </article>
+        <article class="panel" data-md-pane="arquitectura">
+          <h3>Arquitectura del sistema</h3>
+          <ul class="list">
+            <li>Web responsive modular con acceso unico de administrador.</li>
+            <li>Estado actual: SPA en navegador conectada a API REST y PostgreSQL para operacion productiva.</li>
+            <li>Siguiente nivel recomendado: separar worker de automatizaciones, colas y scheduler en backend dedicado.</li>
+            <li>Seguridad empresarial activa: autenticacion JWT y control de acceso por rol; MFA/TLS forense quedan como hoja de ruta.</li>
+            <li>Backups locales automaticos y exportacion CSV/PDF activos para continuidad operativa basica.</li>
+          </ul>
+        </article>
+        <article class="panel" data-md-pane="arquitectura">
+          <h3>Modelo entidad-relacion</h3>
+          <pre class="mono">users 1-N sales
+clients 1-N sales
+products 1-N sales
+inventory 1-N inventory_moves
+clients 1-N surveys
+clients 1-N client_loss
+leads 1-N lead_interactions
+leads 1-N tasks
+leads 1-N lost_deals
+clients 1-N wa_messages
+clients 1-N wa_queue
+suppliers 1-N supplier_purchases</pre>
+        </article>
+        <article class="panel" data-md-pane="arquitectura">
+          <h3>Estructura de base de datos</h3>
+          <pre class="mono" id="sqlSchema">CREATE TABLE users (...);
+CREATE TABLE clients (...);
+CREATE TABLE products (...);
+CREATE TABLE inventory (...);
+CREATE TABLE inventory_moves (...);
+CREATE TABLE sales (...);
+CREATE TABLE leads (...);
+CREATE TABLE tasks (...);
+CREATE TABLE lost_deals (...);
+CREATE TABLE client_loss (...);
+CREATE TABLE suppliers (...);
+CREATE TABLE surveys (...);
+CREATE TABLE wa_templates (...);
+CREATE TABLE wa_messages (...);
+CREATE TABLE wa_queue (...);</pre>
+          <button class="btn" id="downloadSchemaBtn">Descargar schema.sql</button>
+        </article>
+        <article class="panel" data-md-pane="guia">
+          <h3>Wireframe</h3>
+          <pre class="mono">Sidebar + Topbar
+Dashboard KPI + Graficas
+Formularios por modulo
+Tablas operativas y trazabilidad
+Bloque de entregables tecnicos</pre>
+        </article>
+        <article class="panel" data-md-pane="manuales">
+          <h3>Manual tecnico</h3>
+          <ul class="list">
+            <li>Persistencia operativa: API + PostgreSQL con respaldo local de interfaz en llave <code>coffee_crm_v2</code>.</li>
+            <li>KPIs calculados por funciones puras para migrar a servicio BI.</li>
+            <li>Reglas de negocio: descargo automatico de inventario por venta y FIFO por lote.</li>
+            <li>Backups automaticos cada 2 minutos y backup manual descargable.</li>
+          </ul>
+        </article>
+        <article class="panel" data-md-pane="manuales">
+          <h3>Manual de usuario</h3>
+          <ol class="list">
+            <li>Iniciar sesion con credenciales de administrador.</li>
+            <li>Registrar inventario y productos con precios.</li>
+            <li>Gestionar clientes, leads, perdidas y churn.</li>
+            <li>Registrar ventas y revisar dashboard ejecutivo.</li>
+            <li>Exportar reportes y respaldar informacion.</li>
+          </ol>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <button class="access-fab" id="accessBtn" type="button" aria-label="Configuracion y accesibilidad">&#9881;</button>
+  <div class="access-backdrop" id="accessBackdrop"></div>
+  <aside class="access-panel" id="accessPanel" aria-hidden="true">
+    <div class="access-header">
+      <h3 id="accessTitle">Configuracion y accesibilidad</h3>
+      <button class="mini-btn danger" id="accessCloseBtn" type="button">Cerrar</button>
+    </div>
+    <p class="access-lead" id="accessLead">Ajusta visualizacion, idioma y lectura para trabajar mas comodo.</p>
+
+    <label class="access-field">
+      <span id="accessLangLabel">Idioma interfaz</span>
+      <select id="uiLangSelect">
+        <option value="es">Espanol</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+
+    <label class="access-field">
+      <span id="accessThemeLabel">Tema</span>
+      <select id="uiThemeSelect">
+        <option value="light">Claro</option>
+        <option value="night">Nocturno</option>
+      </select>
+    </label>
+
+    <label class="access-check">
+      <input id="uiContrastToggle" type="checkbox" />
+      <span id="accessContrastLabel">Contraste alto</span>
+    </label>
+
+    <label class="access-check">
+      <input id="uiLargeTextToggle" type="checkbox" />
+      <span id="accessLargeTextLabel">Texto grande</span>
+    </label>
+
+    <label class="access-check">
+      <input id="uiReduceMotionToggle" type="checkbox" />
+      <span id="accessReduceMotionLabel">Reducir movimiento</span>
+    </label>
+
+    <label class="access-check">
+      <input id="uiSidebarCompactToggle" type="checkbox" />
+      <span id="accessCompactLabel">Menu lateral compacto por defecto</span>
+    </label>
+
+    <button class="btn" id="uiResetBtn" type="button">Restaurar ajustes</button>
+  </aside>
+
+  <div class="command-backdrop" id="commandBackdrop"></div>
+  <aside class="command-palette" id="commandPalette" aria-hidden="true">
+    <div class="command-head">
+      <h3 id="commandTitle">Comandos rapidos</h3>
+      <button class="mini-btn danger" id="commandCloseBtn" type="button">Cerrar</button>
+    </div>
+    <label class="command-search">
+      <input id="commandInput" type="search" placeholder="Escribe modulo o accion (ej: clientes, backup, pdf)" />
+    </label>
+    <p id="commandHint" class="command-hint">Tip: usa Ctrl+K para abrir este panel.</p>
+    <ul id="commandList" class="command-list"></ul>
+  </aside>
+
+  <div class="login-modal" id="loginModal">
+    <div class="login-card">
+      <h3>Acceso CRM Cafe</h3>
+      <p class="hint">Acceso administrador: usa el usuario activo configurado en tu API.</p>
+      <p class="hint">API conectada automaticamente: <code>https://hulky-myrta-oversystematically.ngrok-free.dev/api</code>.</p>
+      <form id="loginForm">
+        <label>Email<input id="loginEmail" type="email" autocomplete="username" required /></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required /></label>
+        <button class="btn brand" type="submit">Ingresar</button>
+      </form>
+      <p id="loginError" class="error"></p>
+    </div>
+  </div>
+
+  <script>
+    window.CRM_API_BASE = "https://hulky-myrta-oversystematically.ngrok-free.dev/api";
+  </script>
+  <script src="crm-cafe.js?v=20260304-17"></script>
+</body>
+</html>
